@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Pricing & Profit Control"
+version = "1.0.0"
+id = "artifacts/pricing-profit"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18150
+
+[services.development]
+run = "pnpm --filter @workspace/pricing-profit run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pricing-profit", "run", "build" ]
+publicDir = "artifacts/pricing-profit/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18150"
+BASE_PATH = "/"

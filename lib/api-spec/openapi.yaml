@@ -10,6 +10,10 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: quotes
+    description: Quote scenario operations
+  - name: pricing-rules
+    description: Pricing rule operations
 paths:
   /healthz:
     get:
@@ -24,6 +28,255 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /quotes:
+    get:
+      operationId: listQuotes
+      tags: [quotes]
+      summary: List all quote scenarios
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/QuoteStatus"
+      responses:
+        "200":
+          description: List of quote scenarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Quote"
+    post:
+      operationId: createQuote
+      tags: [quotes]
+      summary: Create a new quote scenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateQuoteBody"
+      responses:
+        "201":
+          description: Created quote scenario
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+
+  /quotes/summary:
+    get:
+      operationId: getQuoteSummary
+      tags: [quotes]
+      summary: Get summary counts and values by status
+      responses:
+        "200":
+          description: Quote summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteSummary"
+
+  /quotes/{id}:
+    get:
+      operationId: getQuote
+      tags: [quotes]
+      summary: Get a single quote scenario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Quote scenario
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFound"
+    put:
+      operationId: updateQuote
+      tags: [quotes]
+      summary: Update a quote scenario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateQuoteBody"
+      responses:
+        "200":
+          description: Updated quote scenario
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFound"
+    delete:
+      operationId: deleteQuote
+      tags: [quotes]
+      summary: Delete a quote scenario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /quotes/{id}/status:
+    patch:
+      operationId: updateQuoteStatus
+      tags: [quotes]
+      summary: Update the status of a quote scenario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateQuoteStatusBody"
+      responses:
+        "200":
+          description: Updated quote scenario
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFound"
+
+  /pricing-rules:
+    get:
+      operationId: listPricingRules
+      tags: [pricing-rules]
+      summary: List all pricing rules
+      responses:
+        "200":
+          description: List of pricing rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PricingRule"
+    post:
+      operationId: createPricingRule
+      tags: [pricing-rules]
+      summary: Create a new pricing rule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePricingRuleBody"
+      responses:
+        "201":
+          description: Created pricing rule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PricingRule"
+
+  /pricing-rules/{id}:
+    get:
+      operationId: getPricingRule
+      tags: [pricing-rules]
+      summary: Get a single pricing rule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Pricing rule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PricingRule"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFound"
+    put:
+      operationId: updatePricingRule
+      tags: [pricing-rules]
+      summary: Update a pricing rule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePricingRuleBody"
+      responses:
+        "200":
+          description: Updated pricing rule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PricingRule"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFound"
+    delete:
+      operationId: deletePricingRule
+      tags: [pricing-rules]
+      summary: Delete a pricing rule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +287,264 @@ components:
       required:
         - status
 
+    NotFound:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    QuoteStatus:
+      type: string
+      enum:
+        - draft
+        - reviewed
+        - ready_to_send
+        - sent
+        - won
+        - lost
+
+    Quote:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        linkedJobId:
+          type: string
+          nullable: true
+        category:
+          type: string
+        labourEstimate:
+          type: number
+        materialsEstimate:
+          type: number
+        otherCosts:
+          type: number
+        targetSellPrice:
+          type: number
+          nullable: true
+        finalQuotePrice:
+          type: number
+          nullable: true
+        expectedCostTotal:
+          type: number
+        expectedGrossProfit:
+          type: number
+        expectedGrossMarginPercent:
+          type: number
+        status:
+          $ref: "#/components/schemas/QuoteStatus"
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - category
+        - labourEstimate
+        - materialsEstimate
+        - otherCosts
+        - expectedCostTotal
+        - expectedGrossProfit
+        - expectedGrossMarginPercent
+        - status
+        - createdAt
+        - updatedAt
+
+    CreateQuoteBody:
+      type: object
+      properties:
+        title:
+          type: string
+        linkedJobId:
+          type: string
+          nullable: true
+        category:
+          type: string
+        labourEstimate:
+          type: number
+        materialsEstimate:
+          type: number
+        otherCosts:
+          type: number
+        targetSellPrice:
+          type: number
+          nullable: true
+        finalQuotePrice:
+          type: number
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+      required:
+        - title
+        - category
+        - labourEstimate
+        - materialsEstimate
+        - otherCosts
+
+    UpdateQuoteBody:
+      type: object
+      properties:
+        title:
+          type: string
+        linkedJobId:
+          type: string
+          nullable: true
+        category:
+          type: string
+        labourEstimate:
+          type: number
+        materialsEstimate:
+          type: number
+        otherCosts:
+          type: number
+        targetSellPrice:
+          type: number
+          nullable: true
+        finalQuotePrice:
+          type: number
+          nullable: true
+        status:
+          $ref: "#/components/schemas/QuoteStatus"
+        notes:
+          type: string
+          nullable: true
+
+    UpdateQuoteStatusBody:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/QuoteStatus"
+      required:
+        - status
+
+    QuoteSummary:
+      type: object
+      properties:
+        totalQuotes:
+          type: integer
+        totalValue:
+          type: number
+        totalWonValue:
+          type: number
+        totalCostValue:
+          type: number
+        averageMargin:
+          type: number
+        byStatus:
+          type: array
+          items:
+            type: object
+            properties:
+              status:
+                $ref: "#/components/schemas/QuoteStatus"
+              count:
+                type: integer
+              totalValue:
+                type: number
+            required:
+              - status
+              - count
+              - totalValue
+      required:
+        - totalQuotes
+        - totalValue
+        - totalWonValue
+        - totalCostValue
+        - averageMargin
+        - byStatus
+
+    BasisType:
+      type: string
+      enum:
+        - fixed
+        - hourly
+        - per_unit
+        - percentage
+
+    PricingRule:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        appliesToCategory:
+          type: string
+          nullable: true
+        basisType:
+          $ref: "#/components/schemas/BasisType"
+        minimumCharge:
+          type: number
+          nullable: true
+        markupGuidance:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - basisType
+        - createdAt
+        - updatedAt
+
+    CreatePricingRuleBody:
+      type: object
+      properties:
+        name:
+          type: string
+        appliesToCategory:
+          type: string
+          nullable: true
+        basisType:
+          $ref: "#/components/schemas/BasisType"
+        minimumCharge:
+          type: number
+          nullable: true
+        markupGuidance:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+      required:
+        - name
+        - basisType
+
+    UpdatePricingRuleBody:
+      type: object
+      properties:
+        name:
+          type: string
+        appliesToCategory:
+          type: string
+          nullable: true
+        basisType:
+          $ref: "#/components/schemas/BasisType"
+        minimumCharge:
+          type: number
+          nullable: true
+        markupGuidance:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true

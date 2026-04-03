@@ -1,0 +1,204 @@
+REPO: Exact Replit repo name = Pricing & Profit Control
+OFFICIAL PRODUCT NAME: Pricing & Profit Control
+
+SYSTEM ROLE: IMPLEMENTATION AGENT (AGENT 4)
+
+OBJECTIVE:
+Build Pillar 6 — Pricing & Profit Control as a dark-mode, mobile-first commercial control system.
+
+This is a manual-first pricing decision system.
+It is not accounting software, invoicing software, or CRM.
+
+----------------------------------------
+CORE OUTCOME
+
+Money becomes controlled, not guessed.
+
+----------------------------------------
+WHAT THE SYSTEM MUST DO
+
+1. Allow creation of Quote Scenarios
+2. Show visible cost, quote value, gross profit, and gross margin
+3. Maintain commercial statuses:
+- Draft
+- Reviewed
+- Ready to Send
+- Sent
+- Won
+- Lost
+
+4. Allow reusable Pricing Rules
+5. Provide a completion bridge
+6. Maintain the same calm, non-recommending tone as other systems
+
+----------------------------------------
+DATA MODEL
+
+1. Quote Scenario
+Fields:
+- id
+- title
+- linked_job_id (optional)
+- category
+- labour_estimate
+- materials_estimate
+- other_costs
+- target_sell_price
+- final_quote_price
+- expected_cost_total
+- expected_gross_profit
+- expected_gross_margin_percent
+- status
+- notes
+- created_at
+- updated_at
+
+2. Pricing Rule
+Fields:
+- id
+- name
+- applies_to_category
+- basis_type
+- minimum_charge
+- markup_guidance
+- notes
+- created_at
+- updated_at
+
+----------------------------------------
+SCREENS REQUIRED
+
+1. First-use entry screen
+Title:
+Your Pricing & Profit Control System
+
+Copy:
+This is where pricing becomes controlled and visible.
+
+Checklist:
+1. Create one real quote scenario
+2. Review one margin
+3. Mark one quote as ready
+
+Footer:
+This is not accounting. This is commercial control.
+
+2. Quote Board
+Grouped by:
+- Draft
+- Reviewed
+- Ready to Send
+- Sent
+- Won
+- Lost
+
+Each card should show:
+- title
+- quote value
+- margin %
+- status
+
+3. Create Quote Scenario form
+Fields:
+- title
+- linked job optional
+- category
+- labour estimate
+- materials estimate
+- other costs
+- target sell price
+- final quote price
+- notes
+
+System should calculate:
+- total cost
+- gross profit
+- margin %
+
+4. Quote Detail / Edit view
+- full scenario details
+- pricing visibility
+- status changes
+- notes
+
+5. Pricing Rules screen
+- list existing rules
+- add rule
+- edit rule
+
+6. Completion Bridge
+Copy:
+Now pricing is visible.
+
+You’ve seen what this piece of work costs, what it earns, and what it risks.
+
+This does not decide what to charge.
+It shows you what your decision means.
+
+----------------------------------------
+BOUNDARY LANGUAGE
+
+Use this explanatory pattern:
+
+This is where pricing and profit become visible.
+It does not schedule, assign, or control work.
+It makes margin and quoting visible.
+
+----------------------------------------
+CONNECTION FOOTER
+
+Add a footer section using the same connection-layer pattern:
+
+This shows pricing and margin.
+It does not control jobs or communication.
+
+If work needs updating → go to Work Control
+If communication is required → go to Customer Response
+If time assumptions need checking → go to Time Control
+
+No prioritisation.
+No recommendation language.
+
+----------------------------------------
+UI REQUIREMENTS
+
+- dark mode only
+- mobile-first
+- calm, serious typography
+- owner-level tone
+- no hype
+- no AI language
+- no dashboards beyond what is needed for quote board visibility
+
+----------------------------------------
+DO NOT ADD
+
+- invoicing
+- bookkeeping
+- payment tracking
+- CRM
+- accounting integrations
+- automation
+- recommendation engine
+- “suggested price” AI
+
+----------------------------------------
+VALIDATION
+
+Confirm:
+1. quote scenarios can be created
+2. pricing rules can be created
+3. margin calculation is visible
+4. status flow works
+5. completion bridge exists
+6. connection footer exists
+7. no recommendation language exists
+
+----------------------------------------
+OUTPUT REQUIRED
+
+1. files created/modified
+2. confirmation Pillar 6 system built
+3. dev status
+4. build/typecheck status
+5. blocker (if any)

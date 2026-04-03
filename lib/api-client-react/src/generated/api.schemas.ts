@@ -8,3 +8,124 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface NotFound {
+  error: string;
+}
+
+export type QuoteStatus = (typeof QuoteStatus)[keyof typeof QuoteStatus];
+
+export const QuoteStatus = {
+  draft: "draft",
+  reviewed: "reviewed",
+  ready_to_send: "ready_to_send",
+  sent: "sent",
+  won: "won",
+  lost: "lost",
+} as const;
+
+export interface Quote {
+  id: number;
+  title: string;
+  linkedJobId?: string | null;
+  category: string;
+  labourEstimate: number;
+  materialsEstimate: number;
+  otherCosts: number;
+  targetSellPrice?: number | null;
+  finalQuotePrice?: number | null;
+  expectedCostTotal: number;
+  expectedGrossProfit: number;
+  expectedGrossMarginPercent: number;
+  status: QuoteStatus;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateQuoteBody {
+  title: string;
+  linkedJobId?: string | null;
+  category: string;
+  labourEstimate: number;
+  materialsEstimate: number;
+  otherCosts: number;
+  targetSellPrice?: number | null;
+  finalQuotePrice?: number | null;
+  notes?: string | null;
+}
+
+export interface UpdateQuoteBody {
+  title?: string;
+  linkedJobId?: string | null;
+  category?: string;
+  labourEstimate?: number;
+  materialsEstimate?: number;
+  otherCosts?: number;
+  targetSellPrice?: number | null;
+  finalQuotePrice?: number | null;
+  status?: QuoteStatus;
+  notes?: string | null;
+}
+
+export interface UpdateQuoteStatusBody {
+  status: QuoteStatus;
+}
+
+export type QuoteSummaryByStatusItem = {
+  status: QuoteStatus;
+  count: number;
+  totalValue: number;
+};
+
+export interface QuoteSummary {
+  totalQuotes: number;
+  totalValue: number;
+  totalWonValue: number;
+  totalCostValue: number;
+  averageMargin: number;
+  byStatus: QuoteSummaryByStatusItem[];
+}
+
+export type BasisType = (typeof BasisType)[keyof typeof BasisType];
+
+export const BasisType = {
+  fixed: "fixed",
+  hourly: "hourly",
+  per_unit: "per_unit",
+  percentage: "percentage",
+} as const;
+
+export interface PricingRule {
+  id: number;
+  name: string;
+  appliesToCategory?: string | null;
+  basisType: BasisType;
+  minimumCharge?: number | null;
+  markupGuidance?: string | null;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreatePricingRuleBody {
+  name: string;
+  appliesToCategory?: string | null;
+  basisType: BasisType;
+  minimumCharge?: number | null;
+  markupGuidance?: string | null;
+  notes?: string | null;
+}
+
+export interface UpdatePricingRuleBody {
+  name?: string;
+  appliesToCategory?: string | null;
+  basisType?: BasisType;
+  minimumCharge?: number | null;
+  markupGuidance?: string | null;
+  notes?: string | null;
+}
+
+export type ListQuotesParams = {
+  status?: QuoteStatus;
+};

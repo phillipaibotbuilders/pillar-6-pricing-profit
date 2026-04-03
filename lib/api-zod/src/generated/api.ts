@@ -14,3 +14,293 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary List all quote scenarios
+ */
+export const ListQuotesQueryParams = zod.object({
+  status: zod
+    .enum(["draft", "reviewed", "ready_to_send", "sent", "won", "lost"])
+    .optional(),
+});
+
+export const ListQuotesResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  linkedJobId: zod.string().nullish(),
+  category: zod.string(),
+  labourEstimate: zod.number(),
+  materialsEstimate: zod.number(),
+  otherCosts: zod.number(),
+  targetSellPrice: zod.number().nullish(),
+  finalQuotePrice: zod.number().nullish(),
+  expectedCostTotal: zod.number(),
+  expectedGrossProfit: zod.number(),
+  expectedGrossMarginPercent: zod.number(),
+  status: zod.enum([
+    "draft",
+    "reviewed",
+    "ready_to_send",
+    "sent",
+    "won",
+    "lost",
+  ]),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+export const ListQuotesResponse = zod.array(ListQuotesResponseItem);
+
+/**
+ * @summary Create a new quote scenario
+ */
+export const CreateQuoteBody = zod.object({
+  title: zod.string(),
+  linkedJobId: zod.string().nullish(),
+  category: zod.string(),
+  labourEstimate: zod.number(),
+  materialsEstimate: zod.number(),
+  otherCosts: zod.number(),
+  targetSellPrice: zod.number().nullish(),
+  finalQuotePrice: zod.number().nullish(),
+  notes: zod.string().nullish(),
+});
+
+/**
+ * @summary Get summary counts and values by status
+ */
+export const GetQuoteSummaryResponse = zod.object({
+  totalQuotes: zod.number(),
+  totalValue: zod.number(),
+  totalWonValue: zod.number(),
+  totalCostValue: zod.number(),
+  averageMargin: zod.number(),
+  byStatus: zod.array(
+    zod.object({
+      status: zod.enum([
+        "draft",
+        "reviewed",
+        "ready_to_send",
+        "sent",
+        "won",
+        "lost",
+      ]),
+      count: zod.number(),
+      totalValue: zod.number(),
+    }),
+  ),
+});
+
+/**
+ * @summary Get a single quote scenario
+ */
+export const GetQuoteParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetQuoteResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  linkedJobId: zod.string().nullish(),
+  category: zod.string(),
+  labourEstimate: zod.number(),
+  materialsEstimate: zod.number(),
+  otherCosts: zod.number(),
+  targetSellPrice: zod.number().nullish(),
+  finalQuotePrice: zod.number().nullish(),
+  expectedCostTotal: zod.number(),
+  expectedGrossProfit: zod.number(),
+  expectedGrossMarginPercent: zod.number(),
+  status: zod.enum([
+    "draft",
+    "reviewed",
+    "ready_to_send",
+    "sent",
+    "won",
+    "lost",
+  ]),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Update a quote scenario
+ */
+export const UpdateQuoteParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateQuoteBody = zod.object({
+  title: zod.string().optional(),
+  linkedJobId: zod.string().nullish(),
+  category: zod.string().optional(),
+  labourEstimate: zod.number().optional(),
+  materialsEstimate: zod.number().optional(),
+  otherCosts: zod.number().optional(),
+  targetSellPrice: zod.number().nullish(),
+  finalQuotePrice: zod.number().nullish(),
+  status: zod
+    .enum(["draft", "reviewed", "ready_to_send", "sent", "won", "lost"])
+    .optional(),
+  notes: zod.string().nullish(),
+});
+
+export const UpdateQuoteResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  linkedJobId: zod.string().nullish(),
+  category: zod.string(),
+  labourEstimate: zod.number(),
+  materialsEstimate: zod.number(),
+  otherCosts: zod.number(),
+  targetSellPrice: zod.number().nullish(),
+  finalQuotePrice: zod.number().nullish(),
+  expectedCostTotal: zod.number(),
+  expectedGrossProfit: zod.number(),
+  expectedGrossMarginPercent: zod.number(),
+  status: zod.enum([
+    "draft",
+    "reviewed",
+    "ready_to_send",
+    "sent",
+    "won",
+    "lost",
+  ]),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a quote scenario
+ */
+export const DeleteQuoteParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary Update the status of a quote scenario
+ */
+export const UpdateQuoteStatusParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateQuoteStatusBody = zod.object({
+  status: zod.enum([
+    "draft",
+    "reviewed",
+    "ready_to_send",
+    "sent",
+    "won",
+    "lost",
+  ]),
+});
+
+export const UpdateQuoteStatusResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  linkedJobId: zod.string().nullish(),
+  category: zod.string(),
+  labourEstimate: zod.number(),
+  materialsEstimate: zod.number(),
+  otherCosts: zod.number(),
+  targetSellPrice: zod.number().nullish(),
+  finalQuotePrice: zod.number().nullish(),
+  expectedCostTotal: zod.number(),
+  expectedGrossProfit: zod.number(),
+  expectedGrossMarginPercent: zod.number(),
+  status: zod.enum([
+    "draft",
+    "reviewed",
+    "ready_to_send",
+    "sent",
+    "won",
+    "lost",
+  ]),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary List all pricing rules
+ */
+export const ListPricingRulesResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  appliesToCategory: zod.string().nullish(),
+  basisType: zod.enum(["fixed", "hourly", "per_unit", "percentage"]),
+  minimumCharge: zod.number().nullish(),
+  markupGuidance: zod.string().nullish(),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+export const ListPricingRulesResponse = zod.array(ListPricingRulesResponseItem);
+
+/**
+ * @summary Create a new pricing rule
+ */
+export const CreatePricingRuleBody = zod.object({
+  name: zod.string(),
+  appliesToCategory: zod.string().nullish(),
+  basisType: zod.enum(["fixed", "hourly", "per_unit", "percentage"]),
+  minimumCharge: zod.number().nullish(),
+  markupGuidance: zod.string().nullish(),
+  notes: zod.string().nullish(),
+});
+
+/**
+ * @summary Get a single pricing rule
+ */
+export const GetPricingRuleParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetPricingRuleResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  appliesToCategory: zod.string().nullish(),
+  basisType: zod.enum(["fixed", "hourly", "per_unit", "percentage"]),
+  minimumCharge: zod.number().nullish(),
+  markupGuidance: zod.string().nullish(),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Update a pricing rule
+ */
+export const UpdatePricingRuleParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdatePricingRuleBody = zod.object({
+  name: zod.string().optional(),
+  appliesToCategory: zod.string().nullish(),
+  basisType: zod.enum(["fixed", "hourly", "per_unit", "percentage"]).optional(),
+  minimumCharge: zod.number().nullish(),
+  markupGuidance: zod.string().nullish(),
+  notes: zod.string().nullish(),
+});
+
+export const UpdatePricingRuleResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  appliesToCategory: zod.string().nullish(),
+  basisType: zod.enum(["fixed", "hourly", "per_unit", "percentage"]),
+  minimumCharge: zod.number().nullish(),
+  markupGuidance: zod.string().nullish(),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+  updatedAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a pricing rule
+ */
+export const DeletePricingRuleParams = zod.object({
+  id: zod.coerce.number(),
+});
